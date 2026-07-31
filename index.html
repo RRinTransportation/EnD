@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="description" content="A hub for evaluations and datasets in transportation research — related links, calls for interest, and featured papers.">
+
+<title>Evaluations &amp; Datasets for Transportation Research – RERITE Working Group</title>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<!-- Navbar taken from rrintransportation.github.io (www.rerite.org).
+     This repo is served at /EnD/, so the ../ paths resolve to the same
+     pages the parent site links to. -->
+<nav class="navbar">
+  <div class="container">
+    <a class="navbar-brand" href="../index.html" aria-label="Home">
+      <img src="./images/logo_png.png" alt="RERITE Logo">
+    </a>
+    <button class="navbar-toggle" aria-label="Toggle navigation" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="navbar-nav">
+      <li><a class="nav-link" href="../index.html">Home</a></li>
+      <li><a class="nav-link" href="../about.html">About</a></li>
+      <li><a class="nav-link" href="../team.html">Team</a></li>
+      <li><a class="nav-link" href="../activities.html">Activities</a></li>
+      <li><a class="nav-link" href="../newsletter.html">Newsletter</a></li>
+      <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" role="button" aria-haspopup="true" aria-expanded="false">Resources</a>
+        <div class="dropdown-menu" role="menu">
+          <div class="dropdown-container">
+            <p class="dropdown-section-label">Collections</p>
+            <a class="dropdown-item" href="../awesome-rerite.html">Open datasets and tools</a>
+            <a class="dropdown-item" href="../MOST">Open science explorer</a>
+            <a class="dropdown-item" href="../itsc24-rr-tutorial/">Tutorial (2024)</a>
+          </div>
+        </div>
+      </li>
+      <li><a class="nav-link" href="../getinvolved.html">Get Involved</a></li>
+      <li><a class="nav-link" href="https://groups.google.com/g/rerite/">Subscribe</a></li>
+    </ul>
+  </div>
+</nav>
+
+<script>
+  (function() {
+    const navbar = document.querySelector('.navbar');
+    const toggle = navbar?.querySelector('.navbar-toggle');
+    const navList = navbar?.querySelector('.navbar-nav');
+
+    if (!navbar || !toggle || !navList) {
+      return;
+    }
+
+    const closeMenu = () => {
+      navbar.classList.remove('navbar--open');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    toggle.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const isOpen = navbar.classList.toggle('navbar--open');
+      toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!navbar.contains(event.target)) {
+        closeMenu();
+      }
+    });
+
+    navList.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        closeMenu();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 992) {
+        closeMenu();
+      }
+    });
+  })();
+</script>
+
+<div class="content-container">
+
+<header id="title-block-header">
+<h1 class="title">Evaluations &amp; Datasets for Transportation</h1>
+<p class="subtitle">A hub for evaluations and datasets in transportation research</p>
+</header>
+
+<div class="hero-section">
+<div class="hero-content">
+<p>This hub is an initiative of the <a href="../index.html">RERITE Working Group</a>, collecting community needs and wish lists for evaluations and datasets, and advancing them via special issues.</p>
+<div class="hero-cta">
+<p><a href="https://forms.gle/7ggEkAPZe6QKrNoG7" class="btn btn-secondary">Share Your Needs &amp; Wish List</a></p>
+</div>
+</div>
+</div>
+
+<!--
+  Spotlights, Related Links, and Featured Papers sections removed for now.
+  To bring a section back, use a heading (e.g. <h2 id="spotlights">Spotlights</h2>)
+  followed by a <div class="news-grid"> of .news-card entries, or a
+  <div class="start-cards"> of .start-card entries — see styles.css for the
+  card markup these classes expect.
+-->
+
+</div>
+
+</body>
+</html>
